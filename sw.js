@@ -16,6 +16,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith('/contact.html')) return; // contact-saving page, not part of the guide
   if (r.mode === 'navigate') {
     // fresh page when online (3 s limit), cached copy otherwise
     e.respondWith(new Promise(resolve => {
